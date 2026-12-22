@@ -1,0 +1,41 @@
+# Python virtual environments
+.venv/
+.venv-clean/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Environment variables, secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Temporary & log files
+*.tmp
+*.bak
+*.swp
+*.swo
+*.log
+tmp/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

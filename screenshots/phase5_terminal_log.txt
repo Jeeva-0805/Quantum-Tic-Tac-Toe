@@ -1,0 +1,57 @@
+=== Q-Tac-Toe Phase 5: Quantum Collapse Demonstration ===
+Note: Constrained collision-free post-selection is a hybrid quantum-classical game rule, not automatic physical post-selection.
+
+Move 1: X selects (0, 1) -> cycle_detected=False
+Move 2: O selects (1, 2) -> cycle_detected=False
+
+Quantum Circuit Before Collapse (Move 1: X(0,1), Move 2: O(1,2), Move 3: X(2,0)):
+                ┌───┐                M1:X(0,1)                           M2:O(1,2)                ┌───┐      M3:X(2,0) 
+  board_0: ─────┤ X ├────────────────────░───────────────────────────────────░────────────────────┤ X ├──────────░─────
+                └─┬─┘     ┌───┐          ░          ┌───┐                    ░                    └─┬─┘          ░     
+  board_1: ───────┼───────┤ X ├──────────░──────────┤ X ├────────────────────░──────────────────────┼────────────░─────
+                  │       └─┬─┘          ░          └─┬─┘     ┌───┐          ░          ┌───┐       │            ░     
+  board_2: ───────┼─────────┼────────────░────────────┼───────┤ X ├──────────░──────────┤ X ├───────┼────────────░─────
+           ┌───┐  │  ┌───┐  │  ┌───┐     ░            │       └─┬─┘          ░          └─┬─┘       │            ░     
+ancilla_0: ┤ H ├──■──┤ X ├──■──┤ X ├─────░────────────┼─────────┼────────────░────────────┼─────────┼────────────░─────
+           └───┘     └───┘     └───┘     ░     ┌───┐  │  ┌───┐  │  ┌───┐     ░            │         │            ░     
+ancilla_1: ──────────────────────────────░─────┤ H ├──■──┤ X ├──■──┤ X ├─────░────────────┼─────────┼────────────░─────
+                                         ░     └───┘     └───┘     └───┘     ░     ┌───┐  │  ┌───┐  │  ┌───┐     ░     
+ancilla_2: ──────────────────────────────░───────────────────────────────────░─────┤ H ├──■──┤ X ├──■──┤ X ├─────░─────
+                                         ░                                   ░     └───┘     └───┘     └───┘     ░     
+
+Ancilla measurement counts (1024 shots on pre-collapse 3-move circuit):
+  anc[2..0]=000 -> M1:1, M2:2, M3:0 [VALID]: 134 shots
+  anc[2..0]=001 -> M1:0, M2:2, M3:0 [COLLISION]: 134 shots
+  anc[2..0]=010 -> M1:1, M2:1, M3:0 [COLLISION]: 119 shots
+  anc[2..0]=011 -> M1:0, M2:1, M3:0 [COLLISION]: 128 shots
+  anc[2..0]=100 -> M1:1, M2:2, M3:2 [COLLISION]: 124 shots
+  anc[2..0]=101 -> M1:0, M2:2, M3:2 [COLLISION]: 123 shots
+  anc[2..0]=110 -> M1:1, M2:1, M3:2 [COLLISION]: 136 shots
+  anc[2..0]=111 -> M1:0, M2:1, M3:2 [VALID]: 126 shots
+
+Move 3: X selects (2, 0) -> cycle_detected=True
+*** COLLAPSE #1 (standard) ***
+  Cycle cells:       [0, 1, 2]
+  Cycle moves:       [1, 2, 3]
+  Affected cells:    [0, 1, 2]
+  Affected moves:    [1, 2, 3]
+  Resolution method: rejection_sampling
+  Measured bits:     000 (little-endian by move ID)
+  Rejected attempts: 2
+  Resolved marks:
+    M1 (X): anc[0]=0 -> cell 1
+    M2 (O): anc[1]=0 -> cell 2
+    M3 (X): anc[2]=0 -> cell 0
+
+Classical Board After Collapse:
+ X(M3) | X(M1) | O(M2) 
+-------+-------+-------
+   3   |   4   |   5   
+-------+-------+-------
+   6   |   7   |   8   
+
+Saved artifacts:
+  Circuit diagram:      screenshots\phase5_quantum_circuit.png
+  Entanglement graph:   screenshots\phase5_entanglement_graph.png
+  Histogram:            screenshots\phase5_measurement_histogram.png
+  Classical board:      screenshots\phase5_classical_board.png

@@ -1,0 +1,7 @@
+# Q-Tac-Toe runtime dependencies (verified on Python 3.13.5)
+qiskit==2.6.3
+streamlit==1.69.0
+networkx==3.7
+numpy==2.5.5
+matplotlib==3.11.2
+pylatexenc==2.11
