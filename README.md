@@ -7,7 +7,9 @@
 [![Streamlit 1.69.0](https://img.shields.io/badge/Streamlit-1.69.0-22d3ee?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Tests 152 Passed](https://img.shields.io/badge/Pytest-152%20passed-34d399?style=flat-square)](documentation/TEST_REPORT.md)
 
-**Live Demo:** *TBD — deployment pending (Streamlit Community Cloud URL will be added once published).*
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-ff4b4b?style=flat-square&logo=streamlit&logoColor=white)](https://quantum-tic-tac-toe-7u9u7tme2mwwcwck2ucefc.streamlit.app/)
+
+**Live Demo:** https://quantum-tic-tac-toe-7u9u7tme2mwwcwck2ucefc.streamlit.app/
 
 ---
 
@@ -132,7 +134,7 @@ Quantum-Tic-Tac-Toe/
 ## Installation Instructions
 
 ```bash
-git clone https://github.com/<your-username>/Quantum-Tic-Tac-Toe.git
+git clone https://github.com/Jeeva-0805/Quantum-Tic-Tac-Toe.git
 cd Quantum-Tic-Tac-Toe
 
 # Create and activate virtual environment
